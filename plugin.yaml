@@ -1,0 +1,158 @@
+id: lumide_manim_sideview
+name: 'Manim Sideview'
+description: 'Live video/image previews, scene runner, and Mobject snippet gallery for Manim.'
+entry_point: 'bin/main.dart'
+
+ui_capabilities:
+  - webview
+
+activation_events:
+  - 'workspaceContains:*.py'
+  - 'workspaceContains:**/*.py'
+  - 'workspaceContains:manim.cfg'
+  - 'workspaceContains:**/manim.cfg'
+  - 'onCommand:manim-sideview.run'
+  - 'onCommand:manim-sideview.renderLastFrame'
+  - 'onCommand:manim-sideview.showMenu'
+  - 'onCommand:manim-sideview.stop'
+  - 'onCommand:manim-sideview.removeAllJobs'
+  - 'onCommand:manim-sideview.removeCurrentJob'
+  - 'onCommand:manim-sideview.renderNewScene'
+  - 'onCommand:manim-sideview.showMobjectGallery'
+  - 'onCommand:manim-sideview.syncMobjectGallery'
+  - 'onCommand:manim-sideview.updateDefaultManimConfig'
+  - 'onCommand:manim-sideview.showOutputChannel'
+  - 'onCommand:manim-sideview.showExtensionManimConfig'
+  - 'onCommand:manim-sideview.showManimExecTerminal'
+
+permissions:
+  - fileSystem:
+      - '${workspace}/**'
+  - network:
+      - 'raw.githubusercontent.com'
+  - shell:
+      - manim
+      - manimce
+      - python
+      - python3
+      - which
+      - where
+      - pkill
+      - taskkill
+      - pgrep
+      - kill
+      - ps
+
+configuration:
+  - key: manim-sideview.defaultManimPath
+    type: filePath
+    default: 'manim'
+    title: 'Default Manim Path'
+    description: 'Specify the executable name or absolute path to the Manim executable.'
+  - key: manim-sideview.commandLineArgs
+    type: string
+    default: ''
+    title: 'Command Line Arguments'
+    description: 'Additional command line arguments for Manim, such as -ql or --media_dir "my renders". They win over manim.cfg.'
+  - key: manim-sideview.runOnSave
+    type: boolean
+    default: false
+    title: 'Run on Save'
+    description: 'Automatically re-render a previously run Python file when saved.'
+  - key: manim-sideview.focusOutputOnRun
+    type: boolean
+    default: true
+    title: 'Focus Output on Run'
+    description: 'Automatically show the output channel when rendering starts.'
+  - key: manim-sideview.previewShowProgressOnIdle
+    type: boolean
+    default: true
+    title: 'Show Progress on Idle'
+    description: 'Show the video progress bar in the player while idle.'
+  - key: manim-sideview.previewProgressColor
+    type: string
+    default: '#4fc1ff'
+    title: 'Preview Progress Color'
+    description: 'Hex color for the player progress bar (e.g. #4fc1ff).'
+  - key: manim-sideview.previewAutoPlay
+    type: boolean
+    default: true
+    title: 'Preview Auto Play'
+    description: 'Automatically play the video preview when ready.'
+  - key: manim-sideview.previewLooping
+    type: boolean
+    default: true
+    title: 'Preview Looping'
+    description: 'Continuously loop the video preview.'
+  - key: manim-sideview.outputToTerminal
+    type: boolean
+    default: true
+    title: 'Output to Terminal'
+    description: 'Stream Manim render output to the Manim output channel.'
+  - key: manim-sideview.terminalCommand
+    type: string
+    default: ''
+    title: 'Post-Render Terminal Command'
+    description: 'Optional command to run after rendering finishes. Supports {outputPath}, {sourcePath}, and {sceneName}.'
+  - key: manim-sideview.preview
+    type: boolean
+    default: true
+    title: 'Show Preview'
+    description: 'Display the sideview preview after rendering completes.'
+  - key: manim-sideview.checkeredBackground
+    type: boolean
+    default: true
+    title: 'Checkered Background'
+    description: 'Show a checkered background behind the video/image preview.'
+
+contributes:
+  commands:
+    - id: manim-sideview.run
+      title: 'Manim: Render Scene'
+      category: 'Manim'
+    - id: manim-sideview.renderLastFrame
+      title: 'Manim: Render Last Frame'
+      category: 'Manim'
+    - id: manim-sideview.showMenu
+      title: 'Manim: Show Menu'
+      category: 'Manim'
+    - id: manim-sideview.stop
+      title: 'Manim: Stop Rendering'
+      category: 'Manim'
+    - id: manim-sideview.removeAllJobs
+      title: 'Manim: Clear All Active Jobs'
+      category: 'Manim'
+    - id: manim-sideview.removeCurrentJob
+      title: 'Manim: Cancel Active Job of Current File'
+      category: 'Manim'
+    - id: manim-sideview.renderNewScene
+      title: 'Manim: Switch Scene'
+      category: 'Manim'
+    - id: manim-sideview.showMobjectGallery
+      title: 'Manim: Open Mobject Gallery'
+      category: 'Manim'
+    - id: manim-sideview.syncMobjectGallery
+      title: 'Manim: Find Mobject Gallery Updates'
+      category: 'Manim'
+    - id: manim-sideview.updateDefaultManimConfig
+      title: 'Manim: Sync Internal Manim Config with Local Executable'
+      category: 'Manim'
+    - id: manim-sideview.showOutputChannel
+      title: 'Manim: Show Output Channel'
+      category: 'Manim'
+    - id: manim-sideview.showExtensionManimConfig
+      title: 'Manim: Show Internal Manim Config'
+      category: 'Manim'
+    - id: manim-sideview.showManimExecTerminal
+      title: 'Manim: Show Internal Execution Terminal'
+      category: 'Manim'
+  keybindings:
+    - command: manim-sideview.run
+      key: 'ctrl+alt+r'
+      when: 'editorTextFocus'
+    - command: manim-sideview.stop
+      key: 'ctrl+alt+x'
+      when: 'editorTextFocus'
+    - command: manim-sideview.renderNewScene
+      key: 'ctrl+alt+c'
+      when: 'editorTextFocus'

@@ -1,0 +1,5 @@
+{
+  "media_dir": "media",
+  "video_dir": "{media_dir}/videos/{module_name}/{quality}",
+  "images_dir": "{media_dir}/images/{module_name}"
+}
