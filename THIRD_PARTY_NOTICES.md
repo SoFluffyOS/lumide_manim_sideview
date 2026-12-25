@@ -20,9 +20,7 @@ Some of its pictures (`assets/mobjects/gallery_assets/ManimEmoji_*`) show the wo
 - [Twemoji](https://github.com/twitter/twemoji): Copyright Twitter, Inc and other contributors. Graphics licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [Bootstrap Icons](https://icons.getbootstrap.com): Copyright (c) 2019-2024 The Bootstrap Authors. MIT License, see [below](#mit-license).
 
-## Icons
-
-Icons made by [Smashicons](https://www.flaticon.com/authors/smashicons) and [Freepik](https://www.freepik.com) from [Flaticon](https://www.flaticon.com).
+## Manim logo
 
 The Manim logo belongs to the [Manim Community](https://github.com/ManimCommunity/manim) project.
 
